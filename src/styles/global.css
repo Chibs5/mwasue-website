@@ -88,9 +88,17 @@
 
   /* Same for the mobile menu. Below the width where the desktop links take over.
      Only lock <html>: locking <body> too would unstick the header. */
+  #menu-shade {
+    display: none;
+  }
+
   @media (width < 48rem) {
     html:has(#mobile-menu:not([hidden])) {
       overflow: hidden;
+    }
+
+    #mobile-menu:not([hidden]) ~ #menu-shade {
+      display: block;
     }
   }
 }
@@ -313,6 +321,17 @@
     translate: 0 0;
   }
 
+  #menu-shade {
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      display 0.2s allow-discrete;
+  }
+
+  #mobile-menu:not([hidden]) ~ #menu-shade {
+    opacity: 1;
+  }
+
   /* Where the opening transitions start from. */
   @starting-style {
     dialog[open] {
@@ -327,6 +346,10 @@
     #mobile-menu:not([hidden]) {
       opacity: 0;
       translate: 0 -0.5rem;
+    }
+
+    #mobile-menu:not([hidden]) ~ #menu-shade {
+      opacity: 0;
     }
   }
 }
