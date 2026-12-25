@@ -85,6 +85,14 @@
   html:has(dialog[open]) {
     overflow: hidden;
   }
+
+  /* Same for the mobile menu. Below the width where the desktop links take over.
+     Only lock <html>: locking <body> too would unstick the header. */
+  @media (width < 48rem) {
+    html:has(#mobile-menu:not([hidden])) {
+      overflow: hidden;
+    }
+  }
 }
 
 @layer components {

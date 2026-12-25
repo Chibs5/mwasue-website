@@ -48,7 +48,13 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/'
     </div>
   </div>
 
-  <nav id="mobile-menu" aria-label="Mobile" class="border-t border-line md:hidden" hidden>
+  <!-- Scrolls by itself on short screens, such as a phone held sideways. -->
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile"
+    class="max-h-[calc(100dvh-4.5rem-1px)] overflow-y-auto overscroll-contain border-t border-line md:hidden"
+    hidden
+  >
     <div class="wrap flex flex-col py-3">
       {
         navItems.map((item) => (
@@ -85,7 +91,12 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/'
   })
 
   // A link to a section of the current page does not reload, so close the menu.
+  // Close at once, with no fade: the menu takes up room, and a jump to a section
+  // has to be measured after it has gone or it lands too far down.
   menu.addEventListener('click', (event) => {
-    if ((event.target as HTMLElement).closest('a')) setOpen(false)
+    if (!(event.target as HTMLElement).closest('a')) return
+    menu.style.transition = 'none'
+    setOpen(false)
+    requestAnimationFrame(() => (menu.style.transition = ''))
   })
 </script>
