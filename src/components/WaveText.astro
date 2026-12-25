@@ -1,0 +1,19 @@
+---
+// A label split into letters so they can hop one after another on hover.
+// Put it inside an element with the class "wave-link" (see global.css).
+interface Props {
+  text: string
+}
+
+const { text } = Astro.props
+let position = 0
+
+const words = text.split(' ').map((word) => ({
+  // Keep short words whole; very long ones (an email address) may still wrap.
+  whole: word.length <= 20,
+  letters: [...word].map((letter) => ({ letter, position: position++ })),
+}))
+---
+
+{/* Screen readers get the plain text; keep these two elements touching so no space creeps in. */}
+<span class="sr-only select-none">{text}</span><span aria-hidden="true">{words.map((word, index) => (<>{index > 0 && ' '}<span class:list={{ 'wave-word': word.whole }}>{word.letters.map(({ letter, position }) => (<span class="wave-letter" style={`--i: ${position}`}>{letter}</span>))}</span></>))}</span>

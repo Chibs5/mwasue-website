@@ -176,6 +176,29 @@
     view-transition-name: site-header;
   }
 
+  /* Back to top and same-page links glide. */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Footer links: letters hop one after another (see WaveText.astro). */
+  .wave-link:hover .wave-letter,
+  .wave-link:focus-visible .wave-letter {
+    animation: wave 0.45s ease;
+    animation-delay: calc(var(--i) * 22ms);
+  }
+
+  .wave-link:hover .wave-icon,
+  .wave-link:focus-visible .wave-icon {
+    animation: wave 0.45s ease;
+  }
+
+  /* A warm glint that travels across the credit every few seconds. */
+  .shine .wave-letter {
+    animation: shine 4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+
   /* Content that is on screen when the page opens. */
   .enter {
     animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -264,6 +287,34 @@
       opacity: 0;
       translate: 0 -0.5rem;
     }
+  }
+}
+
+.wave-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.wave-letter {
+  display: inline-block;
+}
+
+@keyframes wave {
+  50% {
+    translate: 0 -0.35em;
+    color: #f0a070;
+  }
+}
+
+@keyframes shine {
+  6% {
+    color: #ffc48a;
+  }
+
+  0%,
+  12%,
+  100% {
+    color: inherit;
   }
 }
 

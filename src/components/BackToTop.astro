@@ -1,0 +1,22 @@
+---
+import { ArrowUp } from '@lucide/astro'
+---
+
+<a
+  id="back-to-top"
+  href="#top"
+  class="invisible fixed right-4 bottom-4 z-30 translate-y-2 rounded-full border border-cream/30 bg-ink p-3 text-cream opacity-0 shadow-lg transition-all duration-200 hover:border-accent hover:bg-accent data-shown:visible data-shown:translate-y-0 data-shown:opacity-100 data-shown:hover:-translate-y-1"
+  aria-label="Back to top"
+>
+  <ArrowUp class="size-5" aria-hidden="true" />
+</a>
+
+<script>
+  const button = document.querySelector<HTMLAnchorElement>('#back-to-top')!
+
+  // Show it once the visitor has scrolled about one screen down.
+  const update = () => button.toggleAttribute('data-shown', window.scrollY > window.innerHeight * 0.8)
+
+  window.addEventListener('scroll', update, { passive: true })
+  update()
+</script>
