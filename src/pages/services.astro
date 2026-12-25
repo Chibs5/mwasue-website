@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import SectionHeading from '../components/SectionHeading.astro'
+import ServiceGrid from '../components/ServiceGrid.astro'
+import CtaBand from '../components/CtaBand.astro'
+import banner from '../assets/Ingredients2.jpg'
+---
+
+<Base title="Services" description="Wedding, corporate, private party, fine dining and custom catering in the Copperbelt.">
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading
+        level="h1"
+        eyebrow="What we do"
+        title="Our services"
+        intro="From intimate gatherings to grand celebrations, we cater to every occasion with excellence."
+      />
+      <Image
+        src={banner}
+        alt="Colourful vegetables laid out for cooking"
+        widths={[640, 1080]}
+        sizes="(min-width: 72rem) 72rem, 100vw"
+        loading="eager"
+        class="mb-8 h-56 w-full rounded-3xl object-cover sm:h-72"
+      />
+      <ServiceGrid />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Need something custom?"
+    text="Don't see exactly what you're looking for? We create catering to fit your needs and preferences."
+  />
+</Base>

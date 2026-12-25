@@ -60,3 +60,9 @@ jspm_packages/
 
 # Local Netlify folder
 .netlify
+# Local working notes and tool settings (repo is public)
+handoff.md
+.claude/
+
+# Astro
+.astro/

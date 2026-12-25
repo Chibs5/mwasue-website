@@ -1,0 +1,28 @@
+---
+import { MessageCircle } from '@lucide/astro'
+import { site } from '../data/site'
+
+interface Props {
+  title?: string
+  text?: string
+}
+
+const {
+  title = 'Ready to plan your event?',
+  text = `Tell us the date and the guest count. We reply ${site.responseTime}.`,
+} = Astro.props
+---
+
+<section class="section">
+  <div class="wrap rounded-3xl bg-sand px-6 py-12 text-center sm:px-12 sm:py-16">
+    <h2 class="text-3xl sm:text-4xl">{title}</h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg text-muted">{text}</p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/contact#quote" class="btn btn-primary">Get a quote</a>
+      <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <MessageCircle class="size-5" aria-hidden="true" />WhatsApp us
+      </a>
+    </div>
+    <p class="mt-6 text-sm font-medium text-muted">Emergency catering available</p>
+  </div>
+</section>

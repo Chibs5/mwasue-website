@@ -1,0 +1,68 @@
+---
+import { MessageCircle } from '@lucide/astro'
+import Base from '../layouts/Base.astro'
+import HeroSlideshow from '../components/HeroSlideshow.astro'
+import SectionHeading from '../components/SectionHeading.astro'
+import ServiceGrid from '../components/ServiceGrid.astro'
+import ValueGrid from '../components/ValueGrid.astro'
+import CtaBand from '../components/CtaBand.astro'
+import { site } from '../data/site'
+
+const facts = [
+  { number: '70+', label: 'events catered' },
+  { number: '24h', label: 'response time' },
+  { number: '2025', label: 'established' },
+]
+---
+
+<Base>
+  <section class="wrap grid items-center gap-10 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-16">
+    <div>
+      <p class="eyebrow">Catering in the Copperbelt</p>
+      <h1 class="mt-4 text-5xl sm:text-6xl lg:text-7xl">Food made for your occasion.</h1>
+      <p class="mt-6 max-w-xl text-xl text-muted">
+        Weddings, corporate events and private parties, cooked with care and served in Kitwe, Kalulushi and beyond.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/contact#quote" class="btn btn-primary">Get a quote</a>
+        <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <MessageCircle class="size-5" aria-hidden="true" />WhatsApp us
+        </a>
+      </div>
+      <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6">
+        {
+          facts.map((fact) => (
+            <div class="flex flex-col-reverse">
+              <dt class="text-sm text-muted">{fact.label}</dt>
+              <dd class="font-display text-3xl font-semibold">{fact.number}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="mx-auto w-full max-w-lg">
+      <HeroSlideshow />
+    </div>
+  </section>
+
+  <section class="section border-y border-line bg-paper">
+    <div class="wrap">
+      <SectionHeading
+        eyebrow="What we do"
+        title="Our services"
+        intro="From intimate gatherings to grand celebrations, we cater to every occasion."
+      />
+      <ServiceGrid />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="How we work" title="Our core values" intro="The principles that guide everything we do." />
+      <ValueGrid />
+      <p class="mt-8"><a href="/about" class="font-semibold text-accent underline underline-offset-4">Learn more about us</a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,87 @@
+---
+import { ChefHat, Menu } from '@lucide/astro'
+import { navItems, site } from '../data/site'
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/'
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
+  <div class="wrap flex min-h-18 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2.5">
+      <ChefHat class="size-8 shrink-0 text-accent" aria-hidden="true" />
+      <span class="font-display text-lg leading-tight font-semibold sm:text-xl">
+        {site.shortName}
+        <span class="block font-sans text-[0.6875rem] font-medium tracking-[0.18em] text-muted uppercase">
+          Investment Limited
+        </span>
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-7 md:flex">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.path}
+            aria-current={current === item.path ? 'page' : undefined}
+            class="border-b-2 border-transparent py-1 font-medium text-muted hover:text-ink aria-[current=page]:border-accent aria-[current=page]:text-ink"
+          >
+            {item.name}
+          </a>
+        ))
+      }
+      <a href="/contact#quote" class="btn btn-primary">Get a quote</a>
+    </nav>
+
+    <button
+      type="button"
+      id="menu-button"
+      class="rounded-lg p-2 md:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Menu"
+    >
+      <Menu class="size-7" aria-hidden="true" />
+    </button>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Mobile" class="border-t border-line md:hidden" hidden>
+    <div class="wrap flex flex-col py-3">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.path}
+            aria-current={current === item.path ? 'page' : undefined}
+            class="rounded-lg px-3 py-3 font-medium aria-[current=page]:bg-sand aria-[current=page]:text-accent"
+          >
+            {item.name}
+          </a>
+        ))
+      }
+      <a href="/contact#quote" class="btn btn-primary mt-3">Get a quote</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#menu-button')!
+  const menu = document.querySelector<HTMLElement>('#mobile-menu')!
+
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open
+    button.setAttribute('aria-expanded', String(open))
+  }
+
+  button.addEventListener('click', () => setOpen(menu.hidden === true))
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      setOpen(false)
+      button.focus()
+    }
+  })
+
+  // A link to a section of the current page does not reload, so close the menu.
+  menu.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false)
+  })
+</script>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow: string
+  title: string
+  intro?: string
+  level?: 'h1' | 'h2'
+}
+
+const { eyebrow, title, intro, level: Heading = 'h2' } = Astro.props
+---
+
+<div class="mb-10 max-w-2xl">
+  <p class="eyebrow">{eyebrow}</p>
+  <Heading class:list={['mt-3', Heading === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl']}>{title}</Heading>
+  {intro && <p class="mt-4 text-lg text-muted">{intro}</p>}
+</div>

@@ -1,0 +1,37 @@
+---
+import { X } from '@lucide/astro'
+
+interface Props {
+  id: string
+  labelledby: string
+}
+
+const { id, labelledby } = Astro.props
+---
+
+<dialog id={id} aria-labelledby={labelledby} class="card max-h-[90vh] w-[min(100%-2rem,42rem)] overflow-y-auto p-0">
+  <div class="relative p-6 sm:p-9">
+    <form method="dialog" class="absolute top-3 right-3">
+      <button class="rounded-full p-2 hover:bg-sand" aria-label="Close">
+        <X class="size-6" aria-hidden="true" />
+      </button>
+    </form>
+    <slot />
+  </div>
+</dialog>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement
+
+    const opener = target.closest<HTMLElement>('[data-dialog-open]')
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset.dialogOpen!) as HTMLDialogElement
+      dialog.showModal()
+      return
+    }
+
+    // A click that lands on the dialog element itself is on the backdrop.
+    if (target instanceof HTMLDialogElement) target.close()
+  })
+</script>

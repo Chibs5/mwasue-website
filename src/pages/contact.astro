@@ -1,0 +1,94 @@
+---
+import { Mail, MessageCircle, Phone, Plus } from '@lucide/astro'
+import Base from '../layouts/Base.astro'
+import SectionHeading from '../components/SectionHeading.astro'
+import QuoteForm from '../components/QuoteForm.astro'
+import { faqs } from '../data/faqs'
+import { site } from '../data/site'
+
+const methods = [
+  { icon: Phone, title: 'Call us', value: site.phone.display, href: site.phone.href, external: false },
+  { icon: MessageCircle, title: 'WhatsApp', value: site.whatsapp.display, href: site.whatsapp.href, external: true },
+  { icon: Mail, title: 'Email us', value: site.email, href: `mailto:${site.email}`, external: false },
+]
+---
+
+<Base title="Contact" description="Ask MWASUE Investment Limited for a free catering quote by form, phone, WhatsApp or email.">
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading
+        level="h1"
+        eyebrow="Contact"
+        title="Get in touch"
+        intro={`Contact us for a free consultation. We respond to all inquiries ${site.responseTime}.`}
+      />
+      <ul class="grid gap-5 lg:grid-cols-3">
+        {
+          methods.map((method) => (
+            <li>
+              <a
+                href={method.href}
+                target={method.external ? '_blank' : undefined}
+                rel={method.external ? 'noopener noreferrer' : undefined}
+                class="card card-link flex h-full flex-col gap-3 p-6"
+              >
+                <method.icon class="size-7 shrink-0 text-accent" aria-hidden="true" />
+                <span class="min-w-0">
+                  <strong class="block font-display text-xl">{method.title}</strong>
+                  <span class="text-sm break-all text-muted">{method.value}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="quote" class="section scroll-mt-16 border-y border-line bg-paper">
+    <div class="wrap grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+      <div>
+        <SectionHeading eyebrow="Free quote" title="Tell us about your event" />
+        <QuoteForm />
+      </div>
+
+      <aside class="space-y-8 lg:pt-32">
+        <div>
+          <h2 class="text-2xl">Service areas</h2>
+          <h3 class="mt-4 text-lg">Primary, standard rates</h3>
+          <p class="text-muted">{site.areas.primary.join(', ')}</p>
+          <h3 class="mt-4 text-lg">Extended, travel fees apply</h3>
+          <p class="text-muted">{site.areas.extended.join(', ')}</p>
+        </div>
+        <div>
+          <h2 class="text-2xl">Good to know</h2>
+          <ul class="mt-4 space-y-2 text-muted">
+            <li>Booking notice: {site.bookingNotice}</li>
+            <li>Replies {site.responseTime}</li>
+            <li>Free consultation</li>
+            <li>Mobile Money accepted</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap max-w-3xl">
+      <SectionHeading eyebrow="FAQ" title="Common questions" />
+      <div class="space-y-3">
+        {
+          faqs.map((faq) => (
+            <details class="card group px-6 py-4">
+              <summary class="flex items-center justify-between gap-4 font-display text-lg font-semibold">
+                {faq.question}
+                <Plus class="size-5 shrink-0 text-accent transition-transform group-open:rotate-45" aria-hidden="true" />
+              </summary>
+              <p class="mt-3 text-muted">{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

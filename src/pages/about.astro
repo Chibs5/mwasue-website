@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import SectionHeading from '../components/SectionHeading.astro'
+import TeamGrid from '../components/TeamGrid.astro'
+import CtaBand from '../components/CtaBand.astro'
+import cooking from '../assets/Susan3.jpg'
+import { milestones, stats } from '../data/about'
+---
+
+<Base title="About" description="The story and team behind MWASUE Investment Limited, a Copperbelt catering company.">
+  <section class="section">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <SectionHeading level="h1" eyebrow="Our story" title="Good food brings people together" />
+        <div class="space-y-4 text-lg text-muted">
+          <p>
+            MWASUE Investment Limited was born from a simple belief: that great food brings people together and creates
+            lasting memories. What started as a small catering service has grown into one of the Copperbelt's most trusted
+            names in event catering.
+          </p>
+          <p>
+            Our journey began with founder Susan Mwape's vision to combine traditional Zambian flavors with international
+            culinary techniques. Today, we continue to honor that vision while constantly innovating to exceed our clients'
+            expectations.
+          </p>
+          <p>
+            Every dish we prepare, every event we cater, and every client we serve is a testament to our commitment to
+            quality, creativity, and genuine hospitality.
+          </p>
+        </div>
+      </div>
+      <Image
+        src={cooking}
+        alt="Susan setting out food in chaffing dishes"
+        widths={[640, 1080]}
+        sizes="(min-width: 1024px) 34rem, 100vw"
+        loading="eager"
+        class="aspect-3/2 w-full rounded-[2rem] object-cover"
+      />
+    </div>
+
+    <dl class="wrap mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div class="card flex flex-col p-6">
+            <dt class="order-2 mt-2 font-semibold">{stat.label}</dt>
+            <dd class="order-1 font-display text-4xl font-semibold text-accent">{stat.number}</dd>
+            <dd class="order-3 text-sm text-muted">{stat.description}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="section border-y border-line bg-paper">
+    <div class="wrap">
+      <SectionHeading eyebrow="The people" title="Meet our team" intro="The people who make every event exceptional." />
+      <TeamGrid />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="So far" title="Our journey" />
+      <ol class="max-w-3xl border-l-2 border-line">
+        {
+          milestones.map((milestone) => (
+            <li class="relative pb-10 pl-8 last:pb-0">
+              <span class="absolute top-1.5 -left-[9px] size-4 rounded-full border-4 border-cream bg-accent" aria-hidden="true" />
+              <p class="eyebrow">{milestone.year}</p>
+              <h3 class="mt-1 text-2xl">{milestone.title}</h3>
+              <p class="mt-2 text-muted">{milestone.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand title="Ready to work with us?" />
+</Base>

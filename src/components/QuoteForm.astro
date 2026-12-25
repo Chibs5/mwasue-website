@@ -1,0 +1,206 @@
+---
+import { Send } from '@lucide/astro'
+import { site } from '../data/site'
+
+const eventTypes = ['Wedding', 'Corporate Event', 'Private Party', 'Birthday Celebration', 'Anniversary', 'Holiday Event', 'Conference', 'Product Launch', 'Custom Event']
+const cuisineStyles = ['Traditional Zambian', 'International', 'Mixed (Traditional + International)', 'Continental', 'Custom Menu']
+const budgetRanges = ['Under K2,000', 'K2,000 - K5,000', 'K5,000 - K10,000', 'K10,000 - K20,000', 'Above K20,000', 'Prefer to discuss']
+const extras = [
+  { name: 'chaffingDishRental', label: 'Chaffing Dish Rental' },
+  { name: 'serviceStaff', label: 'Service Staff' },
+  { name: 'setupCleanup', label: 'Setup & Cleanup' },
+]
+---
+
+<form id="quote-form" method="post" class="card grid gap-5 p-6 sm:p-9" data-response-time={site.responseTime}>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="font-semibold">
+      Event type *
+      <select name="eventType" required class="field">
+        <option value="">Select event type</option>
+        {eventTypes.map((type) => <option value={type}>{type}</option>)}
+      </select>
+    </label>
+    <label class="font-semibold">
+      Event date *
+      <input type="date" name="eventDate" required class="field" />
+    </label>
+    <label class="font-semibold">
+      Number of guests *
+      <input type="number" name="guestCount" min="1" required placeholder="e.g. 50" class="field" />
+    </label>
+    <label class="font-semibold">
+      Event location *
+      <input type="text" name="location" required placeholder="e.g. Kitwe, Kalulushi" class="field" />
+    </label>
+    <label class="font-semibold">
+      Preferred cuisine style
+      <select name="cuisineStyle" class="field">
+        <option value="">Select cuisine style</option>
+        {cuisineStyles.map((style) => <option value={style}>{style}</option>)}
+      </select>
+    </label>
+    <label class="font-semibold">
+      Budget range (optional)
+      <select name="budgetRange" class="field">
+        <option value="">Select budget range</option>
+        {budgetRanges.map((range) => <option value={range}>{range}</option>)}
+      </select>
+    </label>
+  </div>
+
+  <fieldset>
+    <legend class="font-semibold">Additional services needed</legend>
+    <div class="mt-2 flex flex-wrap gap-x-7 gap-y-3">
+      {
+        extras.map((extra) => (
+          <label class="flex items-center gap-2.5">
+            <input type="checkbox" name={extra.name} class="size-5 accent-accent" />
+            {extra.label}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <label class="font-semibold">
+    Special dietary requirements
+    <textarea name="dietaryRequirements" rows="3" placeholder="Allergies, vegetarian, vegan or other needs" class="field"></textarea>
+  </label>
+
+  <div class="grid gap-5 border-t border-line pt-5 sm:grid-cols-2">
+    <label class="font-semibold sm:col-span-2">
+      Full name *
+      <input type="text" name="name" autocomplete="name" required class="field" />
+    </label>
+    <label class="font-semibold">
+      Phone number *
+      <input type="tel" name="phone" autocomplete="tel" required class="field" />
+    </label>
+    <label class="font-semibold">
+      Email address *
+      <input type="email" name="email" autocomplete="email" required class="field" />
+    </label>
+    <label class="font-semibold sm:col-span-2">
+      Additional notes
+      <textarea name="additionalNotes" rows="4" placeholder="Anything else about your event?" class="field"></textarea>
+    </label>
+  </div>
+
+  <!-- Spam trap: people never see this field, automated form fillers tend to fill it in. -->
+  <div class="hidden" aria-hidden="true">
+    <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div id="quote-success" role="status" class="rounded-2xl bg-leaf/10 p-5 text-leaf" hidden>
+    <strong class="block text-lg">Quote request sent!</strong>
+    We'll respond {site.responseTime} with your customized quote.
+  </div>
+  <p id="quote-error" role="alert" class="rounded-2xl bg-red-50 p-4 text-red-800" hidden>
+    Failed to send message. Please try calling or WhatsApp instead.
+  </p>
+  <noscript>
+    <p>This form needs JavaScript. Please call {site.phone.display} or WhatsApp {site.whatsapp.display}.</p>
+  </noscript>
+
+  <button type="submit" class="btn btn-primary" disabled>
+    <Send class="size-5" aria-hidden="true" />
+    <span>Get my free quote</span>
+  </button>
+</form>
+
+<script>
+  import emailjs from '@emailjs/browser'
+  import { site } from '../data/site'
+
+  const serviceId = 'service_qes8pi8'
+  const templateId = 'template_yi3bgwz'
+  const publicKey = 'gioWt-ynbLS3ZdPKb'
+
+  const form = document.querySelector<HTMLFormElement>('#quote-form')!
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!
+  const label = button.querySelector('span')!
+  const success = form.querySelector<HTMLElement>('#quote-success')!
+  const failure = form.querySelector<HTMLElement>('#quote-error')!
+
+  const showSuccess = () => {
+    success.hidden = false
+    button.hidden = true
+    window.setTimeout(() => {
+      form.reset()
+      success.hidden = true
+      button.hidden = false
+    }, 5000)
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    const data = new FormData(form)
+    const text = (name: string, fallback = '') => String(data.get(name) ?? '').trim() || fallback
+    const yesNo = (name: string) => (data.has(name) ? 'Yes' : 'No')
+
+    if (text('website')) {
+      showSuccess()
+      return
+    }
+
+    const fields = {
+      to_name: site.name,
+      from_name: text('name'),
+      from_email: text('email'),
+      from_phone: text('phone'),
+      event_type: text('eventType'),
+      event_date: text('eventDate'),
+      guest_count: text('guestCount'),
+      location: text('location'),
+      cuisine_style: text('cuisineStyle', 'Not specified'),
+      chaffing_dish: yesNo('chaffingDishRental'),
+      service_staff: yesNo('serviceStaff'),
+      setup_cleanup: yesNo('setupCleanup'),
+      dietary_requirements: text('dietaryRequirements', 'None specified'),
+      budget_range: text('budgetRange', 'Not specified'),
+      additional_notes: text('additionalNotes', 'None'),
+    }
+
+    const message = `
+Event Details:
+- Type: ${fields.event_type}
+- Date: ${fields.event_date}
+- Guests: ${fields.guest_count}
+- Location: ${fields.location}
+- Cuisine: ${fields.cuisine_style}
+
+Additional Services:
+- Chaffing Dish Rental: ${fields.chaffing_dish}
+- Service Staff: ${fields.service_staff}
+- Setup & Cleanup: ${fields.setup_cleanup}
+
+Dietary Requirements: ${fields.dietary_requirements}
+Budget Range: ${fields.budget_range}
+Additional Notes: ${fields.additional_notes}
+
+Contact Information:
+- Name: ${fields.from_name}
+- Phone: ${fields.from_phone}
+- Email: ${fields.from_email}
+`
+
+    failure.hidden = true
+    button.disabled = true
+    label.textContent = 'Sending request...'
+
+    try {
+      const result = await emailjs.send(serviceId, templateId, { ...fields, message }, publicKey)
+      if (result.status !== 200) throw new Error('Failed to send email')
+      showSuccess()
+    } catch (error) {
+      console.error('EmailJS error:', error)
+      failure.hidden = false
+    } finally {
+      button.disabled = false
+      label.textContent = 'Get my free quote'
+    }
+  })
+
+  button.disabled = false
+</script>

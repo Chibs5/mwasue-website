@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets'
+import { Pause, Play } from '@lucide/astro'
+import pies from '../assets/Pies.jpg'
+import samosas from '../assets/Samosas.jpg'
+import friedFish from '../assets/Fried Fish.jpg'
+import susan from '../assets/Susan1.jpg'
+import fish from '../assets/fish.jpg'
+
+const slides = [
+  { image: pies, alt: 'Homemade pies on a glass plate' },
+  { image: samosas, alt: 'Golden samosas in a serving dish' },
+  { image: friedFish, alt: 'Two fried fish topped with onion' },
+  { image: susan, alt: 'Susan at the buffet line' },
+  { image: fish, alt: 'Fresh fish and peppers ready to cook' },
+]
+---
+
+<div id="slideshow" class="relative aspect-4/5 w-full overflow-hidden rounded-[2rem] bg-sand">
+  {
+    slides.map((slide, index) => (
+      <Image
+        src={slide.image}
+        alt={slide.alt}
+        widths={[480, 640, 809, 1080]}
+        sizes="(min-width: 1024px) 32rem, 100vw"
+        loading={index === 0 ? 'eager' : 'lazy'}
+        fetchpriority={index === 0 ? 'high' : 'auto'}
+        aria-hidden={index === 0 ? 'false' : 'true'}
+        class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-1000 aria-[hidden=false]:opacity-100"
+        data-slide
+      />
+    ))
+  }
+  <button
+    type="button"
+    id="slideshow-toggle"
+    class="absolute right-4 bottom-4 rounded-full bg-ink/70 p-3 text-cream hover:bg-ink"
+    aria-label="Pause slideshow"
+    hidden
+  >
+    <Pause class="size-4" data-pause-icon aria-hidden="true" />
+    <Play class="hidden size-4" data-play-icon aria-hidden="true" />
+  </button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll<HTMLImageElement>('[data-slide]')
+  const toggle = document.querySelector<HTMLButtonElement>('#slideshow-toggle')
+
+  if (toggle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let current = 0
+    let timer: number | undefined
+
+    const next = () => {
+      slides[current].setAttribute('aria-hidden', 'true')
+      current = (current + 1) % slides.length
+      slides[current].setAttribute('aria-hidden', 'false')
+    }
+
+    const setPlaying = (playing: boolean) => {
+      window.clearInterval(timer)
+      timer = playing ? window.setInterval(next, 5000) : undefined
+      toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow')
+      toggle.querySelector('[data-pause-icon]')!.classList.toggle('hidden', !playing)
+      toggle.querySelector('[data-play-icon]')!.classList.toggle('hidden', playing)
+    }
+
+    toggle.addEventListener('click', () => setPlaying(timer === undefined))
+    toggle.hidden = false
+    setPlaying(true)
+  }
+</script>
