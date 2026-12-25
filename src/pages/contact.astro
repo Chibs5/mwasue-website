@@ -25,7 +25,7 @@ const methods = [
       <ul class="grid gap-5 lg:grid-cols-3">
         {
           methods.map((method) => (
-            <li>
+            <li data-reveal>
               <a
                 href={method.href}
                 target={method.external ? '_blank' : undefined}
@@ -79,7 +79,7 @@ const methods = [
       <div class="space-y-3">
         {
           faqs.map((faq) => (
-            <details class="card group px-6 py-4">
+            <details class="card group px-6 py-4" data-reveal>
               <summary class="flex items-center justify-between gap-4 font-display text-lg font-semibold">
                 {faq.question}
                 <Plus class="size-5 shrink-0 text-accent transition-transform group-open:rotate-45" aria-hidden="true" />

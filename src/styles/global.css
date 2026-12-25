@@ -149,6 +149,131 @@
   }
 }
 
+/* Motion. Kept outside the layers so it wins over the base styles. */
+
+.reveal-wait {
+  opacity: 0;
+}
+
+@media print {
+  .reveal-wait {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Soft cross-fade between pages, with the header holding still. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  /* Content that is on screen when the page opens. */
+  .enter {
+    animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--step, 0) * 90ms);
+  }
+
+  /* Hover */
+  .zoom {
+    display: block;
+    overflow: hidden;
+  }
+
+  .zoom img {
+    transition: scale 0.6s ease;
+  }
+
+  .card-link:hover .zoom img,
+  .card-link:focus-within .zoom img {
+    scale: 1.05;
+  }
+
+  .nudge {
+    transition: translate 0.2s ease;
+  }
+
+  .card-link:hover .nudge,
+  .card-link:focus-within .nudge {
+    translate: 0.25rem 0;
+  }
+
+  /* Pop-ups and the photo viewer */
+  dialog {
+    opacity: 0;
+    translate: 0 1rem;
+    transition:
+      opacity 0.25s ease,
+      translate 0.25s ease,
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  dialog::backdrop {
+    background: rgb(36 28 21 / 0);
+    transition:
+      background-color 0.25s ease,
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    background: rgb(36 28 21 / 0.7);
+  }
+
+  /* Mobile menu */
+  #mobile-menu {
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease,
+      display 0.2s allow-discrete;
+  }
+
+  #mobile-menu:not([hidden]) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Where the opening transitions start from. */
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+
+    dialog[open]::backdrop {
+      background: rgb(36 28 21 / 0);
+    }
+
+    #mobile-menu:not([hidden]) {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -51,16 +51,28 @@ const slides = [
   if (toggle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let current = 0
     let timer: number | undefined
+    const zooms = new Map<HTMLImageElement, Animation>()
+
+    // Drift slowly closer. It runs longer than a slide shows, so it never stops in view.
+    const zoom = (slide: HTMLImageElement) => {
+      zooms.get(slide)?.cancel()
+      zooms.set(slide, slide.animate([{ scale: 1 }, { scale: 1.08 }], { duration: 6500, fill: 'forwards' }))
+    }
 
     const next = () => {
       slides[current].setAttribute('aria-hidden', 'true')
       current = (current + 1) % slides.length
       slides[current].setAttribute('aria-hidden', 'false')
+      zoom(slides[current])
     }
 
     const setPlaying = (playing: boolean) => {
       window.clearInterval(timer)
       timer = playing ? window.setInterval(next, 5000) : undefined
+      const running = zooms.get(slides[current])
+      if (!playing) running?.pause()
+      else if (running) running.play()
+      else zoom(slides[current])
       toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow')
       toggle.querySelector('[data-pause-icon]')!.classList.toggle('hidden', !playing)
       toggle.querySelector('[data-play-icon]')!.classList.toggle('hidden', playing)

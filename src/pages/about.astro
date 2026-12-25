@@ -37,15 +37,16 @@ import { milestones, stats } from '../data/about'
         sizes="(min-width: 1024px) 34rem, 100vw"
         loading="eager"
         class="aspect-3/2 w-full rounded-[2rem] object-cover"
+        data-reveal
       />
     </div>
 
     <dl class="wrap mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
         stats.map((stat) => (
-          <div class="card flex flex-col p-6">
+          <div class="card flex flex-col p-6" data-reveal>
             <dt class="order-2 mt-2 font-semibold">{stat.label}</dt>
-            <dd class="order-1 font-display text-4xl font-semibold text-accent">{stat.number}</dd>
+            <dd class="order-1 font-display text-4xl font-semibold text-accent tabular-nums" data-count>{stat.number}</dd>
             <dd class="order-3 text-sm text-muted">{stat.description}</dd>
           </div>
         ))
@@ -66,7 +67,7 @@ import { milestones, stats } from '../data/about'
       <ol class="max-w-3xl border-l-2 border-line">
         {
           milestones.map((milestone) => (
-            <li class="relative pb-10 pl-8 last:pb-0">
+            <li class="relative pb-10 pl-8 last:pb-0" data-reveal>
               <span class="absolute top-1.5 -left-[9px] size-4 rounded-full border-4 border-cream bg-accent" aria-hidden="true" />
               <p class="eyebrow">{milestone.year}</p>
               <h3 class="mt-1 text-2xl">{milestone.title}</h3>

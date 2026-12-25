@@ -8,7 +8,7 @@ import { site } from '../data/site'
 <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
   {
     services.map((service) => (
-      <li class="card card-link relative flex flex-col p-7">
+      <li class="card card-link relative flex flex-col p-7" data-reveal>
         <service.icon class="size-9 text-accent" aria-hidden="true" />
         <h3 class="mt-5 text-2xl">
           <button type="button" class="text-left after:absolute after:inset-0" data-dialog-open={`service-${service.id}`}>
@@ -19,7 +19,7 @@ import { site } from '../data/site'
         <div class="mt-auto flex items-center justify-between gap-3 pt-6">
           <span class="font-semibold">{service.price}</span>
           <span class="flex items-center gap-1.5 text-sm font-semibold text-accent" aria-hidden="true">
-            Details <ArrowRight class="size-4" />
+            Details <ArrowRight class="nudge size-4" />
           </span>
         </div>
       </li>

@@ -14,16 +14,18 @@ const initials = (name: string) =>
 <ul class="grid gap-6 md:grid-cols-3">
   {
     team.map((member) => (
-      <li class="card card-link relative overflow-hidden">
+      <li class="card card-link relative overflow-hidden" data-reveal>
         {member.image ? (
-          <Image
-            src={member.image}
-            alt={member.name}
-            widths={[400, 640, 800]}
-            sizes="(min-width: 768px) 24rem, 100vw"
-            class="aspect-4/5 w-full object-cover"
-            style={`object-position: ${member.imagePosition}`}
-          />
+          <div class="zoom">
+            <Image
+              src={member.image}
+              alt={member.name}
+              widths={[400, 640, 800]}
+              sizes="(min-width: 768px) 24rem, 100vw"
+              class="aspect-4/5 w-full object-cover"
+              style={`object-position: ${member.imagePosition}`}
+            />
+          </div>
         ) : (
           <div class="flex aspect-4/5 w-full items-center justify-center bg-sand font-display text-7xl text-accent" aria-hidden="true">
             {initials(member.name)}
@@ -37,7 +39,7 @@ const initials = (name: string) =>
           </h3>
           <p class="mt-1 font-medium text-accent">{member.role}</p>
           <span class="mt-4 flex items-center gap-1.5 text-sm font-semibold text-muted" aria-hidden="true">
-            View profile <ArrowRight class="size-4" />
+            View profile <ArrowRight class="nudge size-4" />
           </span>
         </div>
       </li>
