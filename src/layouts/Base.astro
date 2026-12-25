@@ -26,11 +26,47 @@ const shareUrl = new URL(share.src, Astro.site)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf6ee" />
+    <!-- Pick light or dark before anything is drawn, so dark pages never flash white. -->
+    <script is:inline>
+      ;(() => {
+        const device = window.matchMedia('(prefers-color-scheme: dark)')
+        // Kept in memory too, for browsers that block storage.
+        let choice = null
+
+        const saved = () => {
+          try {
+            return localStorage.getItem('theme')
+          } catch {
+            return null
+          }
+        }
+
+        const apply = () => {
+          const wanted = saved() ?? choice
+          const theme = wanted === 'dark' || wanted === 'light' ? wanted : device.matches ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#17110c' : '#fbf6ee'
+        }
+
+        window.addEventListener('theme-choice', (event) => {
+          choice = event.detail
+          try {
+            localStorage.setItem('theme', choice)
+          } catch {}
+          apply()
+        })
+        // Follow the device until a choice is made; stay in step with other tabs and the back button.
+        device.addEventListener('change', apply)
+        window.addEventListener('storage', apply)
+        window.addEventListener('pageshow', apply)
+        apply()
+      })()
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#fbf6ee" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

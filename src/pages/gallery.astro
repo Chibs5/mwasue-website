@@ -62,17 +62,17 @@ const photos = await Promise.all(
     aria-labelledby="viewer-title"
     class="card max-h-[94vh] w-[min(100%-1.5rem,56rem)] overflow-y-auto p-0"
   >
-    <div class="relative bg-ink">
+    <div class="relative bg-night">
       <img id="viewer-image" alt="" class="mx-auto h-[min(62vh,36rem)] w-full object-contain" />
       <form method="dialog" class="absolute top-3 right-3">
-        <button class="rounded-full bg-ink/70 p-2.5 text-cream hover:bg-ink" aria-label="Close">
+        <button class="rounded-full bg-night/70 p-2.5 text-snow hover:bg-night" aria-label="Close">
           <X class="size-5" aria-hidden="true" />
         </button>
       </form>
       <button
         type="button"
         data-step="-1"
-        class="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-ink/70 p-2.5 text-cream hover:bg-ink"
+        class="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-night/70 p-2.5 text-snow hover:bg-night"
         aria-label="Previous photo"
       >
         <ArrowLeft class="size-5" aria-hidden="true" />
@@ -80,7 +80,7 @@ const photos = await Promise.all(
       <button
         type="button"
         data-step="1"
-        class="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-ink/70 p-2.5 text-cream hover:bg-ink"
+        class="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-night/70 p-2.5 text-snow hover:bg-night"
         aria-label="Next photo"
       >
         <ArrowRight class="size-5" aria-hidden="true" />

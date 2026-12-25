@@ -1,0 +1,31 @@
+---
+import { Moon, Sun } from '@lucide/astro'
+---
+
+<button type="button" id="theme-toggle" class="rounded-full p-1.5 text-ink hover:bg-sand sm:p-2" aria-label="Switch colour mode">
+  <Moon class="size-6 dark:hidden" aria-hidden="true" />
+  <Sun class="hidden size-6 dark:block" aria-hidden="true" />
+</button>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!
+  const root = document.documentElement
+
+  const label = () =>
+    toggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')
+
+  new MutationObserver(label).observe(root, { attributeFilter: ['data-theme'] })
+  label()
+
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    // The script in Base.astro applies and remembers the choice.
+    const change = () => window.dispatchEvent(new CustomEvent('theme-choice', { detail: next }))
+
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(change)
+    } else {
+      change()
+    }
+  })
+</script>
